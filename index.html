@@ -73,35 +73,6 @@
     .page.--left  { box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.55); border-right: 1px solid rgba(61, 36, 21, 0.35); }
     .page.--right { box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55); }
 
-    .cover {
-      background:
-        radial-gradient(circle at 35% 30%, rgba(92, 54, 30, 0.38), transparent 65%),
-        repeating-linear-gradient(45deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 5px),
-        var(--leather-dark);
-      border: 5px solid var(--leather-border);
-      padding: 28px 22px; display: flex; align-items: center; justify-content: center;
-    }
-    .cover-frame {
-      width: 100%; height: 100%; border: 2px solid var(--gold-soft);
-      outline: 1px solid var(--gold-soft); outline-offset: -8px; padding: 24px 18px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    }
-    .cover-ornament { font-size: 1.4rem; color: var(--gold); letter-spacing: 8px; opacity: 0.85; margin-bottom: 16px; }
-    .cover h1 {
-      font-family: 'Cinzel Decorative', serif; font-size: clamp(1.25rem, 2.3vw, 2rem);
-      color: var(--gold); line-height: 1.3; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); letter-spacing: 1.5px;
-    }
-    .cover-subtitle {
-      margin-top: 12px; font-family: 'Cinzel Decorative', serif; font-size: clamp(0.8rem, 1.2vw, 1rem);
-      color: #e6c975; letter-spacing: 4px; text-transform: uppercase;
-    }
-    .cover-emblem {
-      margin: 26px 0; width: 78px; height: 78px; border: 1.5px solid var(--gold-soft); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.9rem;
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
-    }
-    .cover-hint { font-style: italic; font-size: 0.92rem; color: rgba(230, 201, 117, 0.72); }
-
     .single-page { width: 100%; height: 100%; position: relative; background-color: #e8d5b0; }
     .single-page img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
 
@@ -139,13 +110,10 @@
     <div id="grimorio">
 
       <!-- PÁGINA 0: CAPA DURA -->
-      <div class="page cover" data-density="hard">
-        <div class="cover-frame">
-          <div class="cover-ornament">✦ ❖ ✦</div>
-          <h1>Bestiárivs Fantásticvs</h1>
-          <div class="cover-subtitle">— Ocultis —</div>
-          <div class="cover-emblem">✧</div>
-          <p class="cover-hint">Arraste o canto ou clique para abrir</p>
+      <div class="page" data-density="hard">
+        <div class="single-page">
+          <img src="img/00-capa.webp" decoding="async" draggable="false"
+               alt="Capa do grimório: Bestiárivs Fantásticvs, Ocultis. Uma esfera armilar de bronze coroada, contendo uma onda, um céu estrelado e raízes de musgo, cercada por uma moldura de galhos entrelaçados e penas de coruja sobre pergaminho." />
         </div>
       </div>
 
@@ -220,11 +188,10 @@
       </div>
 
       <!-- PÁGINA 11: CONTRACAPA DURA -->
-      <div class="page cover" data-density="hard">
-        <div class="cover-frame">
-          <div class="cover-ornament">✦ ❖ ✦</div>
-          <div class="cover-emblem">☾</div>
-          <p class="cover-hint">Os guardiões permanecem sempre por perto.</p>
+      <div class="page" data-density="hard">
+        <div class="single-page">
+          <img src="img/11-contracapa.webp" decoding="async" draggable="false"
+               alt="Contracapa do grimório: Perto ou longe, não faz diferença, pois são conceitos humano-materiais. Um astrolábio de bronze coroado com uma lua e raízes de musgo, entre penas de coruja e galhos." />
         </div>
       </div>
 
@@ -256,6 +223,7 @@
     };
 
     const quotes = {
+      0: 'Arraste o canto ou clique para abrir',
       3: '“A verdadeira coragem não é evitar o mar agitado, mas aprender a respirar enquanto se atravessa a tempestade.”',
       4: '“A verdadeira coragem não é evitar o mar agitado, mas aprender a respirar enquanto se atravessa a tempestade.”',
       5: '“A distância mede apenas o espaço entre dois lugares, nunca a força do laço que une duas almas.”',
