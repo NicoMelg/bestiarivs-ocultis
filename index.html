@@ -69,7 +69,7 @@
       filter: blur(6px); z-index: -1; pointer-events: none;
     }
 
-    .page { background-color: #e8d5b0; overflow: hidden; position: relative; }
+    .page { background-color: #e8d5b0; overflow: hidden; } /* sem position: a biblioteca usa .stf__item { position: absolute } */
     .page.--left  { box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.55); border-right: 1px solid rgba(61, 36, 21, 0.35); }
     .page.--right { box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55); }
 
