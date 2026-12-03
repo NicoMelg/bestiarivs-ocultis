@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Bestiárivs Fantásticvs - Ocultis: um grimório interativo de criaturas mágicas." />
+  <meta name="theme-color" content="#140d08" />
+  <title>Bestiárivs Fantásticvs - Ocultis</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2323140c'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d4af37'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <script src="vendor/page-flip.browser.js"></script>
+  <style>
+    :root {
+      --bg-wood: #140d08;
+      --leather-dark: #23140c;
+      --leather-border: #3d2415;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.45);
+      --parchment-tint: #f3e5c8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 190, 95, 0.15) 0%, rgba(15, 9, 5, 0.97) 72%),
+        var(--bg-wood);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--parchment-tint);
+      overflow: hidden;
+      position: relative;
+      padding: 12px;
+    }
+
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .particle {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: radial-gradient(circle, #ffe89e 0%, rgba(212, 175, 55, 0) 70%);
+      animation: floatUp linear infinite; opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      20%  { opacity: 0.7; }
+      80%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .particles { display: none; } }
+
+    /* Sombra estática sob o livro (no lugar de filter: drop-shadow, que repinta a cada quadro) */
+    .book-wrapper {
+      z-index: 2; position: relative; display: flex; align-items: center; justify-content: center;
+      width: 100%; max-width: 1060px;
+      /* o livro ocupa só a altura que sobra depois da frase e dos botões */
+      height: calc(100vh - 170px); height: calc(100dvh - 170px); min-height: 260px; max-height: 700px;
+    }
+    #grimorio { width: 100%; height: 100%; }
+    .book-wrapper::after {
+      content: ''; position: absolute; left: 8%; right: 8%; bottom: -14px; height: 30px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, transparent 70%);
+      filter: blur(6px); z-index: -1; pointer-events: none;
+    }
+
+    .page { background-color: #e8d5b0; overflow: hidden; position: relative; }
+    .page.--left  { box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.55); border-right: 1px solid rgba(61, 36, 21, 0.35); }
+    .page.--right { box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55); }
+
+    .cover {
+      background:
+        radial-gradient(circle at 35% 30%, rgba(92, 54, 30, 0.38), transparent 65%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 5px),
+        var(--leather-dark);
+      border: 5px solid var(--leather-border);
+      padding: 28px 22px; display: flex; align-items: center; justify-content: center;
+    }
+    .cover-frame {
+      width: 100%; height: 100%; border: 2px solid var(--gold-soft);
+      outline: 1px solid var(--gold-soft); outline-offset: -8px; padding: 24px 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .cover-ornament { font-size: 1.4rem; color: var(--gold); letter-spacing: 8px; opacity: 0.85; margin-bottom: 16px; }
+    .cover h1 {
+      font-family: 'Cinzel Decorative', serif; font-size: clamp(1.25rem, 2.3vw, 2rem);
+      color: var(--gold); line-height: 1.3; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); letter-spacing: 1.5px;
+    }
+    .cover-subtitle {
+      margin-top: 12px; font-family: 'Cinzel Decorative', serif; font-size: clamp(0.8rem, 1.2vw, 1rem);
+      color: #e6c975; letter-spacing: 4px; text-transform: uppercase;
+    }
+    .cover-emblem {
+      margin: 26px 0; width: 78px; height: 78px; border: 1.5px solid var(--gold-soft); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.9rem;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
+    }
+    .cover-hint { font-style: italic; font-size: 0.92rem; color: rgba(230, 201, 117, 0.72); }
+
+    .single-page { width: 100%; height: 100%; position: relative; background-color: #e8d5b0; }
+    .single-page img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+
+    /* Frase do capítulo: fica abaixo do livro, sem cobrir o texto das páginas */
+    .quote {
+      z-index: 3; margin-top: 14px; max-width: min(640px, 92vw); min-height: 3.2em;
+      text-align: center; font-style: italic; font-size: clamp(0.85rem, 1.6vw, 1.05rem); line-height: 1.35;
+      color: rgba(230, 201, 117, 0.9); transition: opacity 0.4s ease;
+    }
+    .quote:empty { opacity: 0; }
+
+    .controls { margin-top: 8px; z-index: 3; display: flex; align-items: center; gap: 16px; }
+    .btn {
+      background: rgba(35, 20, 12, 0.88); border: 1px solid var(--gold-soft); color: var(--gold);
+      font-family: 'Cinzel Decorative', serif; font-size: 0.8rem; padding: 8px 18px; border-radius: 20px;
+      cursor: pointer; transition: all 0.25s ease; letter-spacing: 1px;
+    }
+    .btn:hover:not(:disabled) { background: rgba(212, 175, 55, 0.18); box-shadow: 0 0 14px rgba(212, 175, 55, 0.3); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.35; cursor: default; }
+    .page-indicator { font-size: 0.95rem; color: rgba(243, 229, 200, 0.82); min-width: 175px; text-align: center; font-style: italic; }
+
+    @media (max-width: 520px) {
+      .controls { gap: 8px; }
+      .btn { padding: 8px 12px; }
+      .page-indicator { min-width: 120px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <main class="book-wrapper">
+    <div id="grimorio">
+
+      <!-- PÁGINA 0: CAPA DURA -->
+      <div class="page cover" data-density="hard">
+        <div class="cover-frame">
+          <div class="cover-ornament">✦ ❖ ✦</div>
+          <h1>Bestiárivs Fantásticvs</h1>
+          <div class="cover-subtitle">— Ocultis —</div>
+          <div class="cover-emblem">✧</div>
+          <p class="cover-hint">Arraste o canto ou clique para abrir</p>
+        </div>
+      </div>
+
+      <!-- PÁGINAS 01 & 02: A MANDRÁGORA MARUJA -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/01-mandragora-esq.webp" decoding="async" draggable="false"
+               alt="A Mandrágora Maruja (Mandragora maritima). Uma raríssima subespécie botânica que vive em simbiose com um mini-veleiro encantado. Possui natureza carismática, alegre e extremamente leal ao seu Almirante (o bruxo que a adota). Não emite gritos mortais; em vez disso, seu canto melodioso acalma tempestades e guia embarcações." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/02-mandragora-dir.webp" decoding="async" draggable="false"
+               alt="O Sacrifício e o Renascimento. Para obter seus extraordinários poderes náuticos, a criatura deve ser voluntariamente consumida. Ela mesma se oferecerá, desprendendo-se do solo e transformando-se em uma inflorescência doce com sabor de néctar e brisa marinha. Efeitos temporários: capacidade de respirar debaixo d'água e nadar com extrema agilidade; orientação absoluta pelas marés, correntes e segredos ocultos do oceano. O ciclo: após o consumo, um pequeno broto luminoso remanescerá no musgo do mini-veleiro. O barco continuará a flutuar ao lado do bruxo e, ao fim do efeito, a Mandrágora Maruja renascerá inteiramente de seu broto, renovada e com todas as suas memórias." />
+        </div>
+      </div>
+
+      <!-- PÁGINAS 03 & 04: OS EFEITOS OCULTOS DA MARÉ INTERNA -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/03-mare-esq.webp" decoding="async" draggable="false"
+               alt="Os Efeitos Ocultos da Maré Interna. O consumo da Mandrágora Maruja revela sua verdadeira e mais profunda magia: a Alquimia do Peso Emocional. Ela não atua apenas no corpo, mas no mar invisível das emoções do bruxo, transmutando sentimentos que a alma não consegue carregar sozinha. A transformação da âncora (a dúvida e o medo): ao se oferecer, a criatura absorve o peso de âncora do Almirante (sua ansiedade, mágoa ou dúvida paralisante). O que era sufocamento torna-se fôlego. A dor é acolhida e metabolizada pela terra mágica do pequeno veleiro." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/04-mare-dir.webp" decoding="async" draggable="false"
+               alt="O Mergulho e a Clareza. Respirar no afogamento: o dom de navegar sob a água não é para escapar, mas para ensinar o bruxo a respirar em meio às suas próprias tempestades internas, encarando as emoções mais profundas sem ser afogado por elas, transformando o medo em maravilhamento. A revelação das marés: ao acalmar seu próprio mar de dentro, o bruxo descobre que os monstros e as tormentas ao seu redor eram apenas reflexos de suas batalhas invisíveis. O vínculo de resiliência: ao renascer do pequeno broto, a criatura traz consigo a marca da superação compartilhada. Ela não esquece a dor que dissolveu; transforma-a em força e em um brilho ainda mais vivo." />
+        </div>
+      </div>
+
+      <!-- PÁGINAS 05 & 06: O ASTRAFILO -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/05-astrafilo-esq.webp" decoding="async" draggable="false"
+               alt="O Astrafilo (Astron Filum). Um ser etéreo que não habita a terra, mas sim as correntes do tecido cósmico. Manifesta-se como uma constelação em miniatura que viaja de forma fluida pelo ar, formada por pequenos pontos reluzentes que se desdobram em fios de energia viva nos tons de azul-marinho, violeta e prateado. A conexão inquebrável: uma vez que o Astrafilo se conecta às almas de pessoas queridas, cria um laço inquebrável, independente da distância física, do tempo ou das dimensões. Ele se ativa através da lembrança e da força do afeto mútuo." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/06-astrafilo-dir.webp" decoding="async" draggable="false"
+               alt="A Lei da Teia Cósmica. A força do laço: quanto mais profundo o afeto, mais o fio se expande, brilha e se fortalece. Nos momentos de ausência ou silêncio, pode se afinar tanto quanto uma teia de aranha, mas jamais se romperá por si só. O livre arbítrio: apenas o desejo sincero e verdadeiro de cada uma das partes ligadas é capaz de desfazer o laço, de forma pacífica. Saudade sem distância: aqueles que amamos nunca estão realmente sós ou perdidos. Enquanto houver a faísca do afeto, a teia cósmica continuará a vibrar." />
+        </div>
+      </div>
+
+      <!-- PÁGINAS 07 & 08: O MANTO-DE-BRUMA -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/07-manto-esq.webp" decoding="async" draggable="false"
+               alt="O Manto-de-Bruma (Nebula Custos). Criatura etérea e silenciosa que assume a forma de um xale vivo, tecido por névoa prateada e penugem macia de coruja-das-torres. Repousa invisível sobre os ombros do bruxo em momentos de tensão. O filtro emocional: absorve o impacto de palavras duras, olhares frios e hostilidade externa, suavizando o peso ao redor." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/08-manto-dir.webp" decoding="async" draggable="false"
+               alt="O Escudo Silencioso. A dissipação segura: a penugem mantém os ombros aquecidos e a mente clara. Ao retornar para um lar seguro, a bruma se dissipa em vapor leve, liberando toda a densidade acumulada." />
+        </div>
+      </div>
+
+      <!-- PÁGINAS 09 & 10: O TRANSFORMUSGO -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/09-transformusgo-esq.webp" decoding="async" draggable="false"
+               alt="O Transformusgo (Bryo Mutabilis). Criatura botânica diminuta e silenciosa, semelhante a uma esfera macia de musgo verde-esmeralda salpicada por esporos dourados. Acomoda-se junto aos pés ou na barra da capa do bruxo em momentos de instabilidade. O enraizamento transmutador: estende filamentos de luz até o solo frio, criando uma conexão viva com a terra." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/10-transformusgo-dir.webp" decoding="async" draggable="false"
+               alt="A Lei do Aterramento. A transmutação da terra: quando o bruxo finalmente cessa o seu caminhar e para, o Transformusgo se desliga do calçado. Em contato direto com o solo, ele se enraíza profundamente, depositando de volta na terra toda a sobrecarga e o cansaço que absorveu ao longo do dia, devolvendo ao bruxo a leveza de um chão firme." />
+        </div>
+      </div>
+
+      <!-- PÁGINA 11: CONTRACAPA DURA -->
+      <div class="page cover" data-density="hard">
+        <div class="cover-frame">
+          <div class="cover-ornament">✦ ❖ ✦</div>
+          <div class="cover-emblem">☾</div>
+          <p class="cover-hint">Os guardiões permanecem sempre por perto.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <p class="quote" id="quote" aria-live="polite"></p>
+
+  <nav class="controls" aria-label="Navegação do grimório">
+    <button class="btn" id="prevBtn" type="button">◂ Anterior</button>
+    <span class="page-indicator" id="indicator" aria-live="polite">Capa do Grimório</span>
+    <button class="btn" id="nextBtn" type="button">Próxima ▸</button>
+  </nav>
+
+  <script>
+    const bookEl = document.getElementById('grimorio');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicator = document.getElementById('indicator');
+
+    const chapterNames = {
+      0: 'Capa do Grimório',
+      1: 'I. Mandrágora Maruja',   2: 'I. Mandrágora Maruja',
+      3: 'II. Maré Interna',       4: 'II. Maré Interna',
+      5: 'III. O Astrafilo',       6: 'III. O Astrafilo',
+      7: 'IV. O Manto-de-Bruma',   8: 'IV. O Manto-de-Bruma',
+      9: 'V. O Transformusgo',     10: 'V. O Transformusgo',
+      11: 'Contracapa'
+    };
+
+    const quotes = {
+      3: '“A verdadeira coragem não é evitar o mar agitado, mas aprender a respirar enquanto se atravessa a tempestade.”',
+      4: '“A verdadeira coragem não é evitar o mar agitado, mas aprender a respirar enquanto se atravessa a tempestade.”',
+      5: '“A distância mede apenas o espaço entre dois lugares, nunca a força do laço que une duas almas.”',
+      6: '“A distância mede apenas o espaço entre dois lugares, nunca a força do laço que une duas almas.”',
+      7: '“Nem toda armadura é feita de ferro; às vezes, o maior escudo é a suavidade que impede o frio do mundo de tocar o coração.”',
+      8: '“Nem toda armadura é feita de ferro; às vezes, o maior escudo é a suavidade que impede o frio do mundo de tocar o coração.”',
+      9: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”',
+      10: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”'
+    };
+    const quoteEl = document.getElementById('quote');
+
+    const pageFlip = new St.PageFlip(bookEl, {
+      width: 480, height: 640, size: 'stretch',
+      minWidth: 280, maxWidth: 520, minHeight: 240, maxHeight: 690,
+      maxShadowOpacity: 0.65, showCover: true, mobileScrollSupport: false,
+      flippingTime: 900, usePortrait: true, startZIndex: 1
+    });
+
+    pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+
+    function updateUI(pageIndex) {
+      const total = pageFlip.getPageCount();
+      prevBtn.disabled = pageIndex === 0;
+      nextBtn.disabled = pageIndex >= total - 1;
+      indicator.textContent = chapterNames[pageIndex] || '';
+      quoteEl.textContent = quotes[pageIndex] || '';
+    }
+
+    pageFlip.on('flip', (e) => updateUI(e.data));
+    prevBtn.addEventListener('click', () => pageFlip.flipPrev());
+    nextBtn.addEventListener('click', () => pageFlip.flipNext());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') pageFlip.flipNext();
+      if (e.key === 'ArrowLeft') pageFlip.flipPrev();
+    });
+    updateUI(0);
+
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      particlesContainer.appendChild(p);
+    }
+  </script>
+</body>
+</html>
