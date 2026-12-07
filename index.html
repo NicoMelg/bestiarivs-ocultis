@@ -74,6 +74,13 @@
     .page.--right { box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55); }
 
     .single-page { width: 100%; height: 100%; position: relative; background-color: #e8d5b0; }
+    /* verso em branco da Awaen (página única): mantém a contagem par, para a contracapa fechar o livro sozinha */
+    .single-page.verso {
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(150, 110, 60, 0.16), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(120, 80, 40, 0.18), transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #ecdcb8 0%, #e2cc9f 100%);
+    }
     .single-page img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
 
     /* Frase do capítulo: fica abaixo do livro, sem cobrir o texto das páginas */
@@ -187,10 +194,37 @@
         </div>
       </div>
 
-      <!-- PÁGINA 11: CONTRACAPA DURA -->
+      <!-- PÁGINAS 11 & 12: A MARIPOSA-LANTERNA DE SEDA -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/11-mariposa-esq.webp" decoding="async" draggable="false"
+               alt="A Mariposa-Lanterna de Seda (Phalaena Lucerna). Guardiã noturna de asas aveludadas, com escamas de seda lunar e um núcleo de brasa âmbar. Pousa junto à cabeceira e acolhe o bruxo no limiar do repouso, convertendo o ruído do mundo em um acalanto de seda e silêncio. Conforme a mente adormece, sua luz âmbar esmaece até apagar." />
+        </div>
+      </div>
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/12-mariposa-dir.webp" decoding="async" draggable="false"
+               alt="O Acalanto da Chama Branda. Quando a respiração do adormecido desacelera, a mariposa recolhe sua chama e tece uma barreira invisível de silêncio, dissipando os ruídos noturnos. Seu pólen dourado e seu canto velado acolhem a mente cansada em um ninho de calmaria. Ao primeiro raio do amanhecer, suas escamas despertam do torpor lunar. “No silêncio da chama que se apaga, reside o repouso que nenhum feitiço pode comprar.”" />
+        </div>
+      </div>
+
+      <!-- PÁGINA 13: A AWAEN (PÁGINA ÚNICA) -->
+      <div class="page" data-density="soft">
+        <div class="single-page">
+          <img src="img/13-awaen.webp" decoding="async" draggable="false"
+               alt="A Awaen, Lira das Dimensões Latentes. Artefato mágico-instrumental que transmuta o som em mundos vivos: de sua música nascem bolhas de luz, esferas etéricas que abrigam mistérios, memórias, paisagens e saberes latentes, comunicadas por Noessonia, uma linguagem de ressonância além das palavras. Acompanham-na a Flor de Ressonância, o Cristal de Abertura, a Espiral do Tempo, a Esfera-Mundo, as Bolhas de Mistério e o Pó de Luz Viva." />
+        </div>
+      </div>
+
+      <!-- PÁGINA 14: VERSO EM BRANCO DA AWAEN -->
+      <div class="page" data-density="soft">
+        <div class="single-page verso" aria-hidden="true"></div>
+      </div>
+
+      <!-- PÁGINA 15: CONTRACAPA DURA -->
       <div class="page" data-density="hard">
         <div class="single-page">
-          <img src="img/11-contracapa.webp" decoding="async" draggable="false"
+          <img src="img/14-contracapa.webp" decoding="async" draggable="false"
                alt="Contracapa do grimório: Perto ou longe, tanto faz, pois léguas são ilusões materiais. Um astrolábio de bronze coroado com uma lua e raízes de musgo, entre penas de coruja e galhos." />
         </div>
       </div>
@@ -219,7 +253,9 @@
       5: 'III. O Astrafilo',       6: 'III. O Astrafilo',
       7: 'IV. O Manto-de-Bruma',   8: 'IV. O Manto-de-Bruma',
       9: 'V. O Transformusgo',     10: 'V. O Transformusgo',
-      11: 'Contracapa'
+      11: 'VI. A Mariposa-Lanterna', 12: 'VI. A Mariposa-Lanterna',
+      13: 'VII. A Awaen', 14: 'VII. A Awaen',
+      15: 'Contracapa'
     };
 
     const quotes = {
@@ -231,7 +267,9 @@
       7: '“Nem toda armadura é feita de ferro; às vezes, o maior escudo é a suavidade que impede o frio do mundo de tocar o coração.”',
       8: '“Nem toda armadura é feita de ferro; às vezes, o maior escudo é a suavidade que impede o frio do mundo de tocar o coração.”',
       9: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”',
-      10: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”'
+      10: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”',
+      11: '“No silêncio da chama que se apaga, reside o repouso que nenhum feitiço pode comprar.”',
+      12: '“No silêncio da chama que se apaga, reside o repouso que nenhum feitiço pode comprar.”'
     };
     const quoteEl = document.getElementById('quote');
 
