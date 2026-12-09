@@ -11,6 +11,7 @@ Bestiarivs-Ocultis/
 ├── README.md
 ├── vendor/page-flip.browser.js
 └── img/               # capa, 8 capítulos e contracapa, em WebP (00 a 17)
+    └── hd/            # versões maiores (1500 px), carregadas só na lupa e no modo leitura
 ```
 
 ## Deploy na Vercel via Git
@@ -25,6 +26,12 @@ git push -u origin main
 ```
 
 Na Vercel: **Add New... -> Project**, importe o repositório e mantenha **Framework Preset** como `Other`.
+
+## Lupa e modo leitura
+
+- **Lupa (desktop, com mouse):** um círculo que segue o cursor sobre as páginas, com ampliação de 2,2x. Some ao arrastar o canto, durante a virada e fora do livro. Botão no canto superior direito ou tecla `L` liga e desliga (a escolha fica salva no navegador).
+- **Modo leitura (todos):** botão no canto superior direito ou tecla `R` abre a página em tela cheia. Com o mouse sobre uma página, abre aquela página. Zoom com a roda do mouse, pinça ou duplo clique/toque; arraste para mover; setas, botões ou deslizar o dedo trocam de página; `Esc` fecha.
+- Para uma página ter mais detalhe na lupa e na leitura, coloque uma versão maior em `img/hd/` e aponte para ela com `data-hires="img/hd/NOME.webp"` na tag `<img>` da página (hoje só o capítulo VIII).
 
 ## Privacidade
 
