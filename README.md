@@ -10,7 +10,7 @@ Bestiarivs-Ocultis/
 ├── vercel.json        # noindex + cache
 ├── README.md
 ├── vendor/page-flip.browser.js
-└── img/               # capa, 6 capítulos, Awaen (página única) e contracapa, em WebP (00 a 14)
+└── img/               # capa, 8 capítulos (Awaen em página única) e contracapa, em WebP (00 a 17)
 ```
 
 ## Deploy na Vercel via Git
