@@ -29,7 +29,7 @@ Na Vercel: **Add New... -> Project**, importe o repositório e mantenha **Framew
 
 ## Lupa e modo leitura
 
-- **Lupa (desktop, com mouse):** um círculo que segue o cursor sobre as páginas, com ampliação de 2,2x. Some ao arrastar o canto, durante a virada e fora do livro. Botão no canto superior direito ou tecla `L` liga e desliga (a escolha fica salva no navegador).
+- **Lupa (desktop, com mouse):** um círculo que segue o cursor sobre as páginas. A **roda do mouse** muda a ampliação (1,5x a 3x, padrão 2,2x) e **Shift + roda** muda o tamanho do círculo (120 a 320 px); os dois valores ficam salvos no navegador. Some ao arrastar o canto, durante a virada e fora do livro. Botão no canto superior direito ou tecla `L` liga e desliga (a escolha fica salva no navegador).
 - **Modo leitura (todos):** botão no canto superior direito ou tecla `R` abre a página em tela cheia. Com o mouse sobre uma página, abre aquela página. Zoom com a roda do mouse, pinça ou duplo clique/toque; arraste para mover; setas, botões ou deslizar o dedo trocam de página; `Esc` fecha.
 - Para uma página ter mais detalhe na lupa e na leitura, coloque uma versão maior em `img/hd/` e aponte para ela com `data-hires="img/hd/NOME.webp"` na tag `<img>` da página (hoje só o capítulo VIII).
 

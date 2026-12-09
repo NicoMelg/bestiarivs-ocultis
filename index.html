@@ -120,6 +120,12 @@
       content: ''; position: absolute; inset: 0; border-radius: 50%;
       background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.28), transparent 38%);
     }
+    .lens-tip {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 8px; padding: 2px 10px;
+      border-radius: 12px; background: rgba(35, 20, 12, 0.9); border: 1px solid var(--gold-soft); color: var(--gold);
+      font-size: 0.85rem; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .lens-tip.show { opacity: 1; }
     body.lens-active #grimorio, body.lens-active #grimorio * { cursor: none !important; }
 
     /* Modo leitura: página inteira em tela cheia, com zoom e arrasto próprios */
@@ -315,7 +321,7 @@
   </nav>
 
   <div class="tools">
-    <button class="tool-btn" id="lensBtn" type="button" aria-pressed="true" title="Lupa (L)" aria-label="Ligar ou desligar a lupa" hidden>
+    <button class="tool-btn" id="lensBtn" type="button" aria-pressed="true" title="Lupa (L). Roda do mouse: ampliação. Shift + roda: tamanho do círculo." aria-label="Ligar ou desligar a lupa" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
     <button class="tool-btn" id="readBtn" type="button" title="Ler página em tela cheia (R)" aria-label="Ler página em tela cheia">
@@ -323,7 +329,7 @@
     </button>
   </div>
 
-  <div class="lens" id="lens" aria-hidden="true"></div>
+  <div class="lens" id="lens" aria-hidden="true"><span class="lens-tip" id="lensTip"></span></div>
 
   <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Modo leitura" hidden>
     <div class="reader-stage" id="readerStage">
@@ -420,9 +426,16 @@
 
     const lens = $('lens');
     const lensBtn = $('lensBtn');
-    const LENS_ZOOM = 2.2;
-    let lensOn = true;
-    try { lensOn = localStorage.getItem('lupa') !== 'off'; } catch (_) {}
+    const ZOOM_MIN = 1.5, ZOOM_MAX = 3, SIZE_MIN = 120, SIZE_MAX = 320;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const lensTip = $('lensTip');
+    let lensOn = true, lensZoom = 2.2, lensSize = 190, tipTimer = 0;
+    try {
+      lensOn = localStorage.getItem('lupa') !== 'off';
+      lensZoom = clamp(parseFloat(localStorage.getItem('lupaZoom')) || lensZoom, ZOOM_MIN, ZOOM_MAX);
+      lensSize = clamp(parseFloat(localStorage.getItem('lupaTam')) || lensSize, SIZE_MIN, SIZE_MAX);
+    } catch (_) {}
+    lens.style.width = lens.style.height = lensSize + 'px';
     let lx = 0, ly = 0, raf = 0, dragging = false, hoveredIdx = null, readerOpen = false;
 
     function setLens(on) {
@@ -448,12 +461,35 @@
       const src = hiresOf(img);
       if (lens.dataset.src !== src) { lens.dataset.src = src; lens.style.backgroundImage = 'url("' + src + '")'; }
       const half = lens.clientWidth / 2;
-      lens.style.backgroundSize = (r.width * LENS_ZOOM) + 'px ' + (r.height * LENS_ZOOM) + 'px';
-      lens.style.backgroundPosition = (half - (lx - r.left) * LENS_ZOOM) + 'px ' + (half - (ly - r.top) * LENS_ZOOM) + 'px';
+      lens.style.backgroundSize = (r.width * lensZoom) + 'px ' + (r.height * lensZoom) + 'px';
+      lens.style.backgroundPosition = (half - (lx - r.left) * lensZoom) + 'px ' + (half - (ly - r.top) * lensZoom) + 'px';
       lens.style.transform = 'translate(' + (lx - half - 3) + 'px,' + (ly - half - 3) + 'px)';
       lens.style.display = 'block';
       document.body.classList.add('lens-active');
     }
+    function showTip(text) {
+      lensTip.textContent = text;
+      lensTip.classList.add('show');
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => lensTip.classList.remove('show'), 900);
+    }
+    // roda: ampliação · Shift + roda: tamanho do círculo (só com a lupa visível sobre uma página)
+    bookEl.addEventListener('wheel', (e) => {
+      if (!canHover || lens.style.display !== 'block') return;
+      e.preventDefault();
+      const d = e.deltaY || e.deltaX; // com Shift, alguns navegadores trocam deltaY por deltaX
+      if (e.shiftKey) {
+        lensSize = clamp(lensSize - d * 0.25, SIZE_MIN, SIZE_MAX);
+        lens.style.width = lens.style.height = Math.round(lensSize) + 'px';
+        showTip('Tamanho ' + Math.round(lensSize) + ' px');
+        try { localStorage.setItem('lupaTam', String(Math.round(lensSize))); } catch (_) {}
+      } else {
+        lensZoom = clamp(lensZoom * Math.exp(-d * 0.0015), ZOOM_MIN, ZOOM_MAX);
+        showTip(lensZoom.toFixed(1).replace('.', ',') + '×');
+        try { localStorage.setItem('lupaZoom', lensZoom.toFixed(2)); } catch (_) {}
+      }
+      updateLens();
+    }, { passive: false });
     function scheduleLens() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updateLens(); }); }
 
     if (canHover) {
