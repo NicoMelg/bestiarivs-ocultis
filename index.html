@@ -74,13 +74,6 @@
     .page.--right { box-shadow: inset 18px 0 28px -12px rgba(0, 0, 0, 0.55); }
 
     .single-page { width: 100%; height: 100%; position: relative; background-color: #e8d5b0; }
-    /* verso em branco da Awaen (página única): mantém a contagem par, para a contracapa fechar o livro sozinha */
-    .single-page.verso {
-      background:
-        radial-gradient(ellipse at 20% 15%, rgba(150, 110, 60, 0.16), transparent 45%),
-        radial-gradient(ellipse at 85% 80%, rgba(120, 80, 40, 0.18), transparent 50%),
-        radial-gradient(ellipse at 50% 50%, #ecdcb8 0%, #e2cc9f 100%);
-    }
     .single-page img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
 
     /* Frase do capítulo: fica abaixo do livro, sem cobrir o texto das páginas */
@@ -208,7 +201,7 @@
         </div>
       </div>
 
-      <!-- PÁGINA 13: A AWAEN (PÁGINA ÚNICA) -->
+      <!-- PÁGINA 13: A AWAEN -->
       <div class="page" data-density="soft">
         <div class="single-page">
           <img src="img/13-awaen.webp" decoding="async" draggable="false"
@@ -216,9 +209,12 @@
         </div>
       </div>
 
-      <!-- PÁGINA 14: VERSO EM BRANCO DA AWAEN -->
+      <!-- PÁGINA 14: A LÍNGUA DE NOESSONIA -->
       <div class="page" data-density="soft">
-        <div class="single-page verso" aria-hidden="true"></div>
+        <div class="single-page">
+          <img src="img/14-noessonia-dir.webp" decoding="async" draggable="false"
+               alt="A Língua de Noessonia, Travessia e Ressonância. Quando as cordas da Awaen vibram em silêncio atento, o som dissolve as fronteiras entre o que foi vivido e o que ainda dorme em potência. Nas esferas de luz que flutuam ao redor do músico, a linguagem de Noessonia revela respostas sem precisar de palavras, guiando o espírito pela teia viva das dimensões. O Acorde de Travessia e o Selo de Noessonia. “Há verdades que não cabem na voz; apenas a ressonância certa sabe despertar o mundo que dorme dentro delas.”" />
+        </div>
       </div>
 
       <!-- PÁGINAS 15 & 16: O TECELÃO DE NOMES -->
@@ -285,6 +281,8 @@
       10: '“Quando o mundo parecer pesado demais, lembre-se de olhar para os próprios passos: há sempre uma raiz silenciosa sustentando o seu chão.”',
       11: '“No silêncio da chama que se apaga, reside o repouso que nenhum feitiço pode comprar.”',
       12: '“No silêncio da chama que se apaga, reside o repouso que nenhum feitiço pode comprar.”',
+      13: '“Há verdades que não cabem na voz; apenas a ressonância certa sabe despertar o mundo que dorme dentro delas.”',
+      14: '“Há verdades que não cabem na voz; apenas a ressonância certa sabe despertar o mundo que dorme dentro delas.”',
       15: '“Dar nome ao que se teme ou desconhece é o primeiro feitiço de governo sobre si mesmo.”',
       16: '“Dar nome ao que se teme ou desconhece é o primeiro feitiço de governo sobre si mesmo.”'
     };
